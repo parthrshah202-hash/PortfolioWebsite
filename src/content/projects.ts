@@ -10,6 +10,7 @@ export const projects: Project[] = [
     highlight: "Infers column types; tested on datasets of 50,000+ rows",
     stack: ["Python", "PostgreSQL", "Gemini API", "Streamlit"],
     thumbnail: "/images/projects/auto-schema-dashboard.png",
+    videoUrl: "/videos/auto-schema-pipeline.mp4",
     links: {
       repo: "https://github.com/parthrshah202-hash/auto-schema-pipeline",
       demo: "https://auto-schema-pipeline.streamlit.app/",
@@ -24,6 +25,7 @@ export const projects: Project[] = [
     highlight: "Four-stage guardrails with a human-review queue",
     stack: ["Python", "Gemini", "Notion API", "Google Drive API", "GitHub Actions"],
     thumbnail: "/images/projects/synapse-sync-dashboard.png",
+    videoUrl: "/videos/synapsesync.mp4",
     links: {
       repo: "https://github.com/parthrshah202-hash/SynapseSync",
       demo: "https://synapssync.streamlit.app/",

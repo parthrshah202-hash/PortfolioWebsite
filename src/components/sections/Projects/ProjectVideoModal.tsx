@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Image from 'next/image';
 import { X } from 'lucide-react';
 import { Project } from '@/types/content';
 
@@ -19,6 +20,7 @@ export default function ProjectVideoModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (!project) return;
@@ -106,18 +108,34 @@ export default function ProjectVideoModal({
           </button>
         </div>
 
-        <div className="w-full aspect-video bg-[#1C1917]">
-          <video
-            ref={videoRef}
-            src={project.videoUrl}
-            poster={project.thumbnail}
-            controls
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-contain"
-          >
-            Your browser does not support embedded video playback.
-          </video>
+        <div className="relative w-full aspect-video bg-[#1C1917]">
+          {failedUrl === project.videoUrl && project.thumbnail ? (
+            <div className="relative w-full h-full">
+              <Image
+                src={project.thumbnail}
+                alt={`${project.title} preview`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-contain"
+              />
+              <p className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-sm bg-[#1C1917]/85 text-[#F5F1E9] font-sans text-meta whitespace-nowrap">
+                Video unavailable — showing preview screenshot.
+              </p>
+            </div>
+          ) : (
+            <video
+              ref={videoRef}
+              src={project.videoUrl}
+              poster={project.thumbnail}
+              controls
+              playsInline
+              preload="metadata"
+              onError={() => setFailedUrl(project.videoUrl ?? null)}
+              className="w-full h-full object-contain"
+            >
+              Your browser does not support embedded video playback.
+            </video>
+          )}
         </div>
       </div>
     </div>,
