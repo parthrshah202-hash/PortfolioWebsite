@@ -8,7 +8,6 @@ import { Code, Award, Cpu, Star, Briefcase, LucideIcon } from 'lucide-react';
 interface AchievementEntryProps {
   item: AchievementItem;
   isLeft: boolean;
-  isLast?: boolean;
 }
 
 const iconMap: Record<string, LucideIcon> = {
@@ -19,7 +18,7 @@ const iconMap: Record<string, LucideIcon> = {
   briefcase: Briefcase,
 };
 
-export default function AchievementEntry({ item, isLeft, isLast = false }: AchievementEntryProps) {
+export default function AchievementEntry({ item, isLeft }: AchievementEntryProps) {
   const shouldReduceMotion = useReducedMotion();
   const IconComponent = item.icon && iconMap[item.icon] ? iconMap[item.icon] : Award;
 
@@ -42,18 +41,20 @@ export default function AchievementEntry({ item, isLeft, isLast = false }: Achie
   // Variants for the circular nodes
   const nodeVariants: Variants = {
     hidden: {
-      scale: 0,
-      opacity: 0,
+      scale: shouldReduceMotion ? 1 : 0,
+      opacity: shouldReduceMotion ? 1 : 0,
     },
     visible: {
       scale: 1,
       opacity: 1,
-      transition: {
-        type: 'spring',
-        stiffness: 260,
-        damping: 20,
-        delay: 0.15,
-      },
+      transition: shouldReduceMotion
+        ? { duration: 0 }
+        : {
+            type: 'spring',
+            stiffness: 260,
+            damping: 20,
+            delay: 0.15,
+          },
     },
   };
 
@@ -69,7 +70,7 @@ export default function AchievementEntry({ item, isLeft, isLast = false }: Achie
       >
         <div className="w-5 h-5 rounded-full border-4 border-accent bg-background shadow-md flex items-center justify-center relative">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="absolute inset-0 rounded-full bg-accent opacity-20 animate-ping" />
+          <span className="absolute inset-0 rounded-full bg-accent opacity-20 motion-safe:animate-ping" />
         </div>
       </motion.div>
 
@@ -99,7 +100,7 @@ export default function AchievementEntry({ item, isLeft, isLast = false }: Achie
                 {item.title}
               </h3>
               
-              <span className="bg-accent-tint text-accent font-mono font-semibold text-[0.75rem] px-2 py-0.5 rounded-[4px] whitespace-nowrap self-start sm:self-center">
+              <span className="bg-accent-tint text-accent-text font-mono font-semibold text-[0.75rem] px-2 py-0.5 rounded-[4px] whitespace-nowrap self-start sm:self-center">
                 {item.year}
               </span>
             </div>
@@ -124,7 +125,7 @@ export default function AchievementEntry({ item, isLeft, isLast = false }: Achie
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-sans text-[0.8125rem] font-semibold text-accent hover:underline mt-2 self-start flex items-center gap-1 group/link"
+                className="font-sans text-[0.8125rem] font-semibold text-accent-text hover:underline mt-2 self-start flex items-center gap-1 group/link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:rounded-sm"
               >
                 View Credential
                 <span className="group-hover/link:translate-x-0.5 transition-transform duration-200">&rarr;</span>

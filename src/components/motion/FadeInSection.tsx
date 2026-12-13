@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 interface FadeInSectionProps {
   children: React.ReactNode;
@@ -8,44 +9,46 @@ interface FadeInSectionProps {
 }
 
 export default function FadeInSection({ children, className = "" }: FadeInSectionProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [isVisible, setIsVisible] = useState(false);
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const currentRef = domRef.current;
+    if (!currentRef) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
-            // Stop observing once visible
-            if (domRef.current) {
-              observer.unobserve(domRef.current);
-            }
+            observer.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.1 }
     );
 
-    const currentRef = domRef.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
+    observer.observe(currentRef);
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.disconnect();
     };
-  }, []);
+  }, [shouldReduceMotion]);
+
+  const show = shouldReduceMotion || isVisible;
 
   return (
     <div
       ref={domRef}
-      className={`${className} transition-all duration-500 ease-out transform ${
-        isVisible
+      className={`${className} ${
+        shouldReduceMotion
           ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-[30px]"
+          : `transition-all duration-500 ease-out transform ${
+              show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[24px]"
+            }`
       }`}
     >
       {children}
