@@ -1,33 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
-import Image from "next/image";
 import { siteConfig } from "@/content/site";
 import { fadeInHero } from "@/lib/motion";
 import PageContainer from "@/components/layout/PageContainer";
 import LinkButton from "@/components/ui/LinkButton";
+import HeroPortrait from "./HeroPortrait";
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const [avatarSrc, setAvatarSrc] = useState("/avatar.webp");
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (shouldReduceMotion || e.pointerType !== "mouse") return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rotateX: -py * 8,
-      rotateY: px * 8,
-    });
-  };
-
-  const handlePointerLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0 });
-  };
 
   return (
     <section
@@ -99,39 +82,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Avatar Block (~40%, frameless transparent portrait) */}
+          {/* Right 5-Layer Breakout Arch Portrait (~40%) */}
           <div className="flex justify-center lg:justify-end items-center w-full">
-            <div
-              onPointerMove={handlePointerMove}
-              onPointerLeave={handlePointerLeave}
-              style={{ perspective: "900px" }}
-              className="relative w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] lg:w-[380px] lg:h-[380px] xl:w-[420px] xl:h-[420px] max-w-full"
-            >
-              <div className="hero-avatar-float relative w-full h-full">
-                <div
-                  className="relative w-full h-full transition-transform duration-200 ease-out"
-                  style={{
-                    transform: shouldReduceMotion
-                      ? undefined
-                      : `rotateX(${tilt.rotateX.toFixed(2)}deg) rotateY(${tilt.rotateY.toFixed(2)}deg)`,
-                  }}
-                >
-                  <Image
-                    src={avatarSrc}
-                    alt="Parth Shah"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, (max-width: 1280px) 380px, 420px"
-                    onError={() => {
-                      if (avatarSrc !== "/profile.png") {
-                        setAvatarSrc("/profile.png");
-                      }
-                    }}
-                    className="object-contain object-bottom select-none pointer-events-none"
-                  />
-                </div>
-              </div>
-            </div>
+            <HeroPortrait />
           </div>
         </motion.div>
       </PageContainer>
