@@ -15,6 +15,7 @@ const config: Config = {
         "text-primary": "var(--color-text-primary)",
         "text-secondary": "var(--color-text-secondary)",
         accent: "var(--color-accent)",
+        "accent-text": "var(--color-accent-text)",
         "accent-tint": "var(--color-accent-tint)",
       },
       borderRadius: {

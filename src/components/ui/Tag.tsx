@@ -15,12 +15,10 @@ const getIconSlug = (label: string): string | null => {
     'c++': 'cplusplus',
     'sql': 'sqlite',
     'git & github': 'github',
-    // Append brand colors or black (000) so they don't render invisible white on light backgrounds
     'vs code': 'visualstudiocode/007ACC',
     'rag': 'openai/412991',
     'llm applications': 'openai/412991',
-    'embeddings & vector databases': 'pinecone/000000',
-    // Fallbacks for general concepts using prominent domain tools
+    'embeddings & vector databases': 'pinecone',
     'machine learning': 'scikitlearn/F7931E',
     'nlp': 'huggingface/FFD21E',
     'data analytics': 'pandas/150458',
@@ -69,13 +67,20 @@ const getIconSlug = (label: string): string | null => {
   return commonSlugs[clean] || null;
 };
 
+const DARK_INVERT_PREFIXES = ['github', 'pinecone', 'pandas', 'openai', 'flask', 'sqlite'];
+
+const shouldInvertInDark = (slug: string): boolean => {
+  const base = slug.split('/')[0];
+  return DARK_INVERT_PREFIXES.includes(base);
+};
+
 export default function Tag({ label, className }: TagProps) {
   const iconSlug = getIconSlug(label);
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 justify-center font-mono font-medium text-[0.75rem] uppercase tracking-[0.04em] rounded-sm px-3 py-1 border border-border text-text-primary bg-transparent transition-all duration-150",
+        "inline-flex items-center gap-1.5 justify-center font-mono font-medium text-[0.75rem] uppercase tracking-[0.04em] rounded-sm px-3 py-1 border border-border text-text-primary bg-transparent transition-colors duration-150",
         className
       )}
     >
@@ -85,7 +90,10 @@ export default function Tag({ label, className }: TagProps) {
           alt={`${label} icon`}
           // added onerror to hide the image element gracefully if a 404 happens
           onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
-          className="w-4 h-4 object-contain shrink-0"
+          className={cn(
+            "w-4 h-4 object-contain shrink-0",
+            shouldInvertInDark(iconSlug) && "dark:brightness-0 dark:invert"
+          )}
           loading="lazy"
         />
       )}

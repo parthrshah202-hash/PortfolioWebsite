@@ -10,11 +10,11 @@ interface StatusBadgeProps {
 const statusConfig = {
   live: {
     label: 'Live',
-    styles: 'bg-accent-tint text-accent border-transparent',
+    styles: 'bg-accent-tint text-accent-text border-transparent',
   },
   'in-progress': {
     label: 'In Progress',
-    styles: 'border-accent text-accent bg-transparent',
+    styles: 'border-accent text-accent-text bg-transparent',
   },
   research: {
     label: 'Research',
