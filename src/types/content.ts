@@ -29,20 +29,26 @@ export interface Project {
 }
 
 export interface ExperienceItem {
-  type: "education" | "experience";
+  id: string;
   title: string;
   organization: string;
   dateRange: string;
-  description?: string;
+  description: string;
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  dateRange: string;
+  score: string;
 }
 
 export interface AchievementItem {
   year: string;
   title: string;
-  issuer?: string;
+  issuer: string;
+  category: "achievement" | "certification";
   link?: string;
-  description?: string;
-  icon?: string;
 }
 
 export interface SkillGroup {
