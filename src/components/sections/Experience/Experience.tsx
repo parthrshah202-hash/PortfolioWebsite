@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { experience } from '@/content/experience';
 import FadeInSection from '@/components/motion/FadeInSection';
 import SectionHeading from '@/components/ui/SectionHeading';
@@ -10,9 +10,23 @@ import { cn } from '@/lib/utils';
 export default function Experience() {
   const defaultIndex = Math.max(0, experience.length - 1);
   const [activeIndex, setActiveIndex] = useState(defaultIndex);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeItem = experience[activeIndex];
+
+  // Scroll the default-selected tab into view horizontally on narrow viewports without vertical jump
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    const activeTab = tabRefs.current[defaultIndex];
+    if (!container || !activeTab) return;
+
+    if (container.scrollWidth > container.clientWidth) {
+      const targetLeft =
+        activeTab.offsetLeft - container.clientWidth / 2 + activeTab.offsetWidth / 2;
+      container.scrollLeft = Math.max(0, targetLeft);
+    }
+  }, [defaultIndex]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     let nextIndex: number | null = null;
@@ -41,7 +55,7 @@ export default function Experience() {
           <SectionHeading title="Experience" />
 
           {/* Horizontal clickable timeline (horizontally scrollable on mobile) */}
-          <div className="overflow-x-auto pb-2 -mx-2 px-2">
+          <div ref={scrollContainerRef} className="overflow-x-auto pb-2 -mx-2 px-2">
             <div
               role="tablist"
               aria-label="Experience timeline"

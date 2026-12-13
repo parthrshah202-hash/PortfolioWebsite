@@ -51,7 +51,13 @@ export interface AchievementItem {
   link?: string;
 }
 
+export interface SkillItem {
+  name: string;
+  globeLabel?: string;
+}
+
 export interface SkillGroup {
+  id: string;
   label: string;
-  skills: string[];
+  skills: SkillItem[];
 }

@@ -1,10 +1,11 @@
 "use client";
-import React, { useEffect, useRef, useState } from 'react';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 interface TagProps {
   label: string;
-  variant?: 'default' | 'filled' | 'muted';
   className?: string;
 }
 
@@ -15,11 +16,14 @@ const getIconSlug = (label: string): string | null => {
     'c++': 'cplusplus',
     'sql': 'sqlite',
     'git & github': 'github',
+    'github actions': 'githubactions',
     'machine learning': 'scikitlearn/F7931E',
+    'ml': 'scikitlearn/F7931E',
     'nlp': 'huggingface/FFD21E',
     'data analytics': 'pandas/150458',
     'data pipelines': 'apacheairflow/0173B2',
-    'rest apis': 'postman/FF6C37'
+    'etl/elt pipelines': 'apacheairflow/0173B2',
+    'rest apis': 'postman/FF6C37',
   };
 
   if (explicitMap[clean]) {
@@ -28,6 +32,10 @@ const getIconSlug = (label: string): string | null => {
 
   const commonSlugs: Record<string, string> = {
     python: 'python',
+    c: 'c',
+    typescript: 'typescript',
+    express: 'express',
+    prisma: 'prisma',
     docker: 'docker',
     postgresql: 'postgresql',
     mysql: 'mysql',
@@ -35,8 +43,6 @@ const getIconSlug = (label: string): string | null => {
     git: 'git',
     github: 'github',
     linux: 'linux',
-    aws: 'amazonaws',
-    gcp: 'googlecloud',
     pandas: 'pandas',
     numpy: 'numpy',
     tensorflow: 'tensorflow',
@@ -46,24 +52,13 @@ const getIconSlug = (label: string): string | null => {
     flask: 'flask',
     react: 'react',
     javascript: 'javascript',
-    html: 'html5',
-    css: 'css3',
-    tableau: 'tableau',
-    'power bi': 'powerbi',
-    spark: 'apachespark',
-    kafka: 'apachekafka',
-    airflow: 'apacheairflow',
-    redis: 'redis',
-    kubernetes: 'kubernetes',
     streamlit: 'streamlit',
-    hackerrank: 'hackerrank',
-    leetcode: 'leetcode',
   };
 
   return commonSlugs[clean] || null;
 };
 
-const DARK_INVERT_PREFIXES = ['github', 'pandas', 'flask', 'sqlite'];
+const DARK_INVERT_PREFIXES = ['github', 'pandas', 'flask', 'sqlite', 'express', 'prisma', 'githubactions'];
 
 const shouldInvertInDark = (slug: string): boolean => {
   const base = slug.split('/')[0];
@@ -73,14 +68,6 @@ const shouldInvertInDark = (slug: string): boolean => {
 export default function Tag({ label, className }: TagProps) {
   const iconSlug = getIconSlug(label);
   const [imgFailed, setImgFailed] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) {
-      setImgFailed(true);
-    }
-  }, []);
 
   return (
     <span
@@ -90,16 +77,18 @@ export default function Tag({ label, className }: TagProps) {
       )}
     >
       {iconSlug && !imgFailed && (
-        <img
-          ref={imgRef}
+        <Image
           src={`https://cdn.simpleicons.org/${iconSlug}`}
-          alt={`${label} icon`}
+          alt=""
+          width={14}
+          height={14}
+          unoptimized
+          aria-hidden="true"
           onError={() => setImgFailed(true)}
           className={cn(
-            "w-4 h-4 object-contain shrink-0",
+            "w-3.5 h-3.5 object-contain shrink-0",
             shouldInvertInDark(iconSlug) && "dark:brightness-0 dark:invert"
           )}
-          loading="lazy"
         />
       )}
       <span>{label}</span>
