@@ -4,15 +4,13 @@ import React from 'react';
 import { siteConfig } from '@/content/site';
 import FadeInSection from '@/components/motion/FadeInSection';
 import SectionHeading from '@/components/ui/SectionHeading';
-import SectionDivider from '@/components/ui/SectionDivider';
 import PageContainer from '@/components/layout/PageContainer';
 
 export default function Contact() {
   return (
     <FadeInSection>
-      <section id="contact" className="scroll-mt-20 py-12 md:py-16 bg-sand">
+      <section id="contact" className="scroll-mt-20 py-12 md:py-14 bg-sand">
         <PageContainer className="flex flex-col items-center text-center gap-8">
-          <SectionDivider />
           {/* Section Heading */}
           <SectionHeading
             title="Contact"

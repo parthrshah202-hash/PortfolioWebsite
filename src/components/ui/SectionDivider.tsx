@@ -8,10 +8,11 @@ interface SectionDividerProps {
 }
 
 /**
- * Reusable editorial "data pipeline" section divider:
+ * Full-width, zero-height "data pipeline" seam divider:
  * ────────○────────●────────○────────
- * Segmented CSS lines + fixed-size inline SVG circles ensure zero line bleed
- * inside the hollow outer rings and crisp circles at every viewport width.
+ * Placed directly between sections so the line straddles the exact background
+ * transition seam edge-to-edge. Fixed-size inline SVG circles keep nodes
+ * perfectly round with zero line bleed inside the hollow outer rings.
  * Defaults to fully visible (SSR / no-JS / reduced-motion safe).
  */
 export default function SectionDivider({ className }: SectionDividerProps) {
@@ -25,7 +26,6 @@ export default function SectionDivider({ className }: SectionDividerProps) {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    // Only arm the scroll-reveal animation if the divider starts below the viewport fold
     const rect = el.getBoundingClientRect();
     if (rect.top <= window.innerHeight * 0.95) return;
 
@@ -41,7 +41,7 @@ export default function SectionDivider({ className }: SectionDividerProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0, rootMargin: '0px 0px -24px 0px' }
     );
     observer.observe(el);
 
@@ -52,116 +52,108 @@ export default function SectionDivider({ className }: SectionDividerProps) {
   }, []);
 
   const isVisible = phase === 'visible';
+  const lineTone = "color-mix(in srgb, var(--color-text-secondary) 55%, transparent)";
 
   return (
     <div
       ref={ref}
       aria-hidden="true"
-      className={cn(
-        "w-[70%] md:w-[50%] mx-auto flex items-center justify-center gap-0 select-none",
-        className
-      )}
+      className={cn("relative z-10 h-0 w-full select-none pointer-events-none", className)}
     >
-      {/* Outer left fading line */}
-      <span
-        className={cn(
-          "h-px flex-1 origin-right transition-[transform,opacity] duration-[400ms] ease-out delay-[180ms] motion-reduce:transition-none",
-          isVisible ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-        )}
-        style={{
-          background:
-            "linear-gradient(to left, color-mix(in srgb, var(--color-text-secondary) 45%, transparent), transparent)",
-        }}
-      />
-
-      {/* Left hollow node */}
-      <svg
-        width="10"
-        height="10"
-        viewBox="0 0 10 10"
-        className={cn(
-          "shrink-0 transition-opacity duration-[320ms] ease-out delay-[200ms] motion-reduce:transition-none",
-          isVisible ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <circle
-          cx="5"
-          cy="5"
-          r="3.5"
-          fill="none"
-          stroke="var(--color-accent)"
-          strokeWidth="1.5"
+      <div className="w-full -translate-y-1/2 flex items-center justify-center">
+        {/* Outer left line — full-width to far left edge with gentle fade */}
+        <span
+          className={cn(
+            "h-[1.5px] flex-1 origin-right transition-[transform,opacity] duration-[420ms] ease-out delay-[180ms] motion-reduce:transition-none",
+            isVisible ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+          )}
+          style={{
+            background: `linear-gradient(to left, ${lineTone} 0%, ${lineTone} 75%, transparent 100%)`,
+          }}
         />
-      </svg>
 
-      {/* Inner left solid line */}
-      <span
-        className={cn(
-          "h-px flex-1 origin-right transition-[transform,opacity] duration-[380ms] ease-out motion-reduce:transition-none",
-          isVisible ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-        )}
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--color-text-secondary) 42%, transparent)",
-        }}
-      />
+        {/* Left hollow node (~12px diameter, 2px terracotta stroke) */}
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          className={cn(
+            "shrink-0 transition-opacity duration-[320ms] ease-out delay-[200ms] motion-reduce:transition-none",
+            isVisible ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <circle
+            cx="7"
+            cy="7"
+            r="5"
+            fill="none"
+            stroke="var(--color-accent)"
+            strokeWidth="2"
+          />
+        </svg>
 
-      {/* Center filled terracotta node */}
-      <svg
-        width="10"
-        height="10"
-        viewBox="0 0 10 10"
-        className={cn(
-          "shrink-0 transition-[transform,opacity] duration-[280ms] ease-out motion-reduce:transition-none",
-          isVisible ? "scale-100 opacity-100" : "scale-75 opacity-0"
-        )}
-      >
-        <circle cx="5" cy="5" r="3.75" fill="var(--color-accent)" />
-      </svg>
-
-      {/* Inner right solid line */}
-      <span
-        className={cn(
-          "h-px flex-1 origin-left transition-[transform,opacity] duration-[380ms] ease-out motion-reduce:transition-none",
-          isVisible ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-        )}
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--color-text-secondary) 42%, transparent)",
-        }}
-      />
-
-      {/* Right hollow node */}
-      <svg
-        width="10"
-        height="10"
-        viewBox="0 0 10 10"
-        className={cn(
-          "shrink-0 transition-opacity duration-[320ms] ease-out delay-[200ms] motion-reduce:transition-none",
-          isVisible ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <circle
-          cx="5"
-          cy="5"
-          r="3.5"
-          fill="none"
-          stroke="var(--color-accent)"
-          strokeWidth="1.5"
+        {/* Inner left solid segment */}
+        <span
+          className={cn(
+            "h-[1.5px] w-[16%] min-w-[44px] max-w-[180px] shrink-0 origin-right transition-[transform,opacity] duration-[380ms] ease-out motion-reduce:transition-none",
+            isVisible ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+          )}
+          style={{ backgroundColor: lineTone }}
         />
-      </svg>
 
-      {/* Outer right fading line */}
-      <span
-        className={cn(
-          "h-px flex-1 origin-left transition-[transform,opacity] duration-[400ms] ease-out delay-[180ms] motion-reduce:transition-none",
-          isVisible ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-        )}
-        style={{
-          background:
-            "linear-gradient(to right, color-mix(in srgb, var(--color-text-secondary) 45%, transparent), transparent)",
-        }}
-      />
+        {/* Center filled terracotta node (~11px diameter) */}
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          className={cn(
+            "shrink-0 transition-[transform,opacity] duration-[280ms] ease-out motion-reduce:transition-none",
+            isVisible ? "scale-100 opacity-100" : "scale-75 opacity-0"
+          )}
+        >
+          <circle cx="7" cy="7" r="5.5" fill="var(--color-accent)" />
+        </svg>
+
+        {/* Inner right solid segment */}
+        <span
+          className={cn(
+            "h-[1.5px] w-[16%] min-w-[44px] max-w-[180px] shrink-0 origin-left transition-[transform,opacity] duration-[380ms] ease-out motion-reduce:transition-none",
+            isVisible ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+          )}
+          style={{ backgroundColor: lineTone }}
+        />
+
+        {/* Right hollow node (~12px diameter, 2px terracotta stroke) */}
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          className={cn(
+            "shrink-0 transition-opacity duration-[320ms] ease-out delay-[200ms] motion-reduce:transition-none",
+            isVisible ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <circle
+            cx="7"
+            cy="7"
+            r="5"
+            fill="none"
+            stroke="var(--color-accent)"
+            strokeWidth="2"
+          />
+        </svg>
+
+        {/* Outer right line — full-width to far right edge with gentle fade */}
+        <span
+          className={cn(
+            "h-[1.5px] flex-1 origin-left transition-[transform,opacity] duration-[420ms] ease-out delay-[180ms] motion-reduce:transition-none",
+            isVisible ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+          )}
+          style={{
+            background: `linear-gradient(to right, ${lineTone} 0%, ${lineTone} 75%, transparent 100%)`,
+          }}
+        />
+      </div>
     </div>
   );
 }

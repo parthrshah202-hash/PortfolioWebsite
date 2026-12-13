@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic';
 import { skills } from '@/content/skills';
 import FadeInSection from '@/components/motion/FadeInSection';
 import SectionHeading from '@/components/ui/SectionHeading';
-import SectionDivider from '@/components/ui/SectionDivider';
 import PageContainer from '@/components/layout/PageContainer';
 import SkillGroup from './SkillGroup';
 import type { GlobeSkill } from './SkillGlobe';
@@ -46,9 +45,8 @@ export default function Skills() {
 
   return (
     <FadeInSection>
-      <section id="skills" className="scroll-mt-20 py-12 md:py-16 bg-background">
+      <section id="skills" className="scroll-mt-20 py-12 md:py-14 bg-background">
         <PageContainer className="flex flex-col gap-8">
-          <SectionDivider />
           <SectionHeading
             title="Skills"
             subtitle="Languages, tools, and systems I work with."

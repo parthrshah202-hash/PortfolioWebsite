@@ -6,7 +6,6 @@ import { projects } from '@/content/projects';
 import { Project } from '@/types/content';
 import FadeInSection from '@/components/motion/FadeInSection';
 import SectionHeading from '@/components/ui/SectionHeading';
-import SectionDivider from '@/components/ui/SectionDivider';
 import PageContainer from '@/components/layout/PageContainer';
 import ProjectEntry from './ProjectEntry';
 import ProjectVideoModal from './ProjectVideoModal';
@@ -114,11 +113,10 @@ export default function Projects() {
       <FadeInSection>
         <section
           id="projects"
-          className="scroll-mt-20 py-12 md:py-16 bg-sand"
+          className="scroll-mt-20 py-12 md:py-14 bg-sand"
           onKeyDown={handleKeyDown}
         >
           <PageContainer className="flex flex-col gap-8">
-            <SectionDivider />
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <SectionHeading
                 title="Projects"
