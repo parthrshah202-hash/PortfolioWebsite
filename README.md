@@ -2,7 +2,7 @@
 
 Personal portfolio site for Parth Shah — AI Engineer & Data Systems Builder. Built to showcase projects, skills, experience, and achievements in AI, data engineering, and backend systems.
 
-**🔗 Live site:** [portfolio-website-liard-seven-68.vercel.app](https://portfolio-website-liard-seven-68.vercel.app/)
+**🔗 Live site:** [parthshahprofile.vercel.app](https://parthshahprofile.vercel.app/)
 
 ---
 

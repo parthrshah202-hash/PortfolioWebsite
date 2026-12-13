@@ -1,8 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  // TODO: Replace 'https://your-domain.com' with your actual production domain when deployed
-  const baseUrl = 'https://your-domain.com';
+  const baseUrl = 'https://parthshahprofile.vercel.app';
 
   return {
     rules: {
