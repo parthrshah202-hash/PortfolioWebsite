@@ -12,8 +12,8 @@ export const projects: Project[] = [
     links: {},
   },
   {
-    id: "pasquest",
-    title: "PasQuest",
+    id: "pascquest",
+    title: "PascQuest",
     status: "live",
     description:
       "DSA learning platform for PICT ACM, co-developed in a team of 7, with roster-gated login and admin roles.",
