@@ -258,7 +258,7 @@ export default function SkillGlobe({ items, activeCategoryId }: SkillGlobeProps)
       const { width, height, dpr } = sizeRef.current;
       const cx = width / 2;
       const cy = height / 2;
-      const radius = Math.min(width, height) * 0.41;
+      const radius = Math.min(width, height) * 0.375;
 
       const cosX = Math.cos(anglesRef.current.x);
       const sinX = Math.sin(anglesRef.current.x);
@@ -304,13 +304,13 @@ export default function SkillGlobe({ items, activeCategoryId }: SkillGlobeProps)
         }
       }
 
-      // 3. Curved skill connection arcs (great-circle segments)
+      // 3. Curved skill connection arcs (great-circle segments in theme terracotta)
       for (const edge of skillEdges) {
         const isHighlighted = activeCat !== null && edge.categoryId === activeCat;
         const isDimmed = activeCat !== null && !isHighlighted;
         const samples = edge.samples;
 
-        ctx.lineWidth = isHighlighted ? 1.45 : edge.categoryId ? 0.95 : 0.7;
+        ctx.lineWidth = isHighlighted ? 1.65 : edge.categoryId ? 1.05 : 0.75;
         let prev = rotatePoint(samples[0], cosX, sinX, cosY, sinY);
 
         for (let s = 1; s < samples.length; s++) {
@@ -319,16 +319,16 @@ export default function SkillGlobe({ items, activeCategoryId }: SkillGlobeProps)
 
           let stroke: string;
           if (isHighlighted) {
-            const alpha = 0.34 + avgDepth * 0.44;
+            const alpha = 0.62 + avgDepth * 0.36;
             stroke = `rgba(${accentRgb}, ${alpha.toFixed(3)})`;
           } else if (isDimmed) {
-            const alpha = 0.025 + avgDepth * 0.035;
+            const alpha = 0.03 + avgDepth * 0.04;
             stroke = `rgba(${stoneRgb}, ${alpha.toFixed(3)})`;
           } else {
             const alpha = edge.categoryId
-              ? 0.07 + avgDepth * 0.19
-              : 0.04 + avgDepth * 0.11;
-            stroke = `rgba(${stoneRgb}, ${alpha.toFixed(3)})`;
+              ? 0.14 + avgDepth * 0.44
+              : 0.10 + avgDepth * 0.28;
+            stroke = `rgba(${accentRgb}, ${alpha.toFixed(3)})`;
           }
 
           ctx.beginPath();
@@ -349,20 +349,21 @@ export default function SkillGlobe({ items, activeCategoryId }: SkillGlobeProps)
 
         const matchesCategory = !activeCat || items[i].categoryId === activeCat;
         const isHighlighted = activeCat !== null && matchesCategory;
+        const isDimmedDot = activeCat !== null && !matchesCategory;
 
-        // Draw subtle anchor node dot
-        const dotRadius = (isHighlighted ? 2.6 : 1.7) + depth * 1.1;
+        // Draw subtle terracotta anchor node dot
+        const dotRadius = (isHighlighted ? 2.9 : 1.9) + depth * 1.1;
         const dotAlpha = activeCat
           ? isHighlighted
-            ? 0.65 + depth * 0.35
+            ? 0.78 + depth * 0.22
             : 0.1 + depth * 0.08
-          : 0.22 + depth * 0.5;
+          : 0.28 + depth * 0.52;
 
         ctx.beginPath();
         ctx.arc(cx + px, cy + py, dotRadius, 0, Math.PI * 2);
-        ctx.fillStyle = isHighlighted
-          ? `rgba(${accentRgb}, ${dotAlpha.toFixed(3)})`
-          : `rgba(${stoneRgb}, ${dotAlpha.toFixed(3)})`;
+        ctx.fillStyle = isDimmedDot
+          ? `rgba(${stoneRgb}, ${dotAlpha.toFixed(3)})`
+          : `rgba(${accentRgb}, ${dotAlpha.toFixed(3)})`;
         ctx.fill();
 
         // Update DOM label transform & depth fade
@@ -509,7 +510,7 @@ export default function SkillGlobe({ items, activeCategoryId }: SkillGlobeProps)
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         className={cn(
-          "relative w-full max-w-[400px] h-[300px] sm:h-[340px] lg:h-[390px] select-none overflow-hidden rounded-full bg-surface/20 touch-pan-y",
+          "relative w-full max-w-[400px] h-[300px] sm:h-[340px] lg:h-[390px] select-none overflow-visible rounded-full bg-surface/20 touch-pan-y",
           isDragging ? "cursor-grabbing" : "cursor-grab"
         )}
       >
