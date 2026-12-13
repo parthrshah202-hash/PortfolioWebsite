@@ -88,14 +88,14 @@ export default function Experience() {
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                     )}
                   >
-                    {/* Timeline Node */}
+                    {/* Timeline Node (filled dot for all entries) */}
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "w-4 h-4 rounded-full border-2 mb-3 transition-colors duration-150",
+                        "w-4 h-4 rounded-full mb-3 transition-all duration-150",
                         isSelected
-                          ? "bg-accent border-accent ring-4 ring-accent-tint"
-                          : "bg-background border-border group-hover:border-accent"
+                          ? "bg-accent ring-4 ring-accent-tint scale-100"
+                          : "bg-text-secondary/55 scale-[0.8] group-hover:bg-accent/80 group-focus-visible:bg-accent/80"
                       )}
                     />
                     <span
