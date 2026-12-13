@@ -2,26 +2,31 @@ import { Project } from "@/types/content";
 
 export const projects: Project[] = [
   {
-    id: "auto-schema-pipeline",
-    title: "Auto Schema Pipeline",
+    id: "finflow",
+    title: "FinFlow",
+    status: "in-progress",
+    description:
+      "ETL pipeline that normalizes financial data from PDF, CSV and Excel files into one PostgreSQL schema.",
+    highlight: "Semantic mapper aligns 30+ schema variants with confidence scoring",
+    stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Sentence Transformers"],
+    links: {},
+  },
+  {
+    id: "pasquest",
+    title: "PasQuest",
     status: "live",
     description:
-      "Upload a CSV and get a PostgreSQL table and AI-generated SQL insights.",
-    highlight: "Infers column types; tested on datasets of 50,000+ rows",
-    stack: ["Python", "PostgreSQL", "Gemini API", "Streamlit"],
-    thumbnail: "/images/projects/auto-schema-dashboard.png",
-    videoUrl: "/videos/auto-schema-pipeline.mp4",
-    links: {
-      repo: "https://github.com/parthrshah202-hash/auto-schema-pipeline",
-      demo: "https://auto-schema-pipeline.streamlit.app/",
-    },
+      "DSA learning platform for PICT ACM, co-developed in a team of 7, with roster-gated login and admin roles.",
+    highlight: "150+ students, 12,000+ MCQ responses, 3,500+ task completions",
+    stack: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Firebase"],
+    links: {},
   },
   {
     id: "synapsesync",
     title: "SynapseSync",
     status: "live",
     description:
-      "Turns study notes into structured Notion tracker entries.",
+      "Logs study sessions to Notion automatically, using SHA-256 hashing and fuzzy matching to handle duplicates.",
     highlight: "Four-stage guardrails with a human-review queue",
     stack: ["Python", "Gemini", "Notion API", "Google Drive API", "GitHub Actions"],
     thumbnail: "/images/projects/synapse-sync-dashboard.png",
@@ -32,14 +37,19 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "finflow",
-    title: "FinFlow",
-    status: "in-progress",
+    id: "auto-schema-pipeline",
+    title: "Auto Schema Pipeline",
+    status: "live",
     description:
-      "Maps differing financial export formats into one common schema.",
-    highlight: "pgvector column mapping with confidence scoring",
-    stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Sentence Transformers"],
-    links: {},
+      "Upload a CSV to get an auto-created PostgreSQL table, AI-generated SQL insights and run history.",
+    highlight: "Infers column types; tested on datasets of 50,000+ rows",
+    stack: ["Python", "PostgreSQL", "Gemini API", "Streamlit", "Supabase"],
+    thumbnail: "/images/projects/auto-schema-dashboard.png",
+    videoUrl: "/videos/auto-schema-pipeline.mp4",
+    links: {
+      repo: "https://github.com/parthrshah202-hash/auto-schema-pipeline",
+      demo: "https://auto-schema-pipeline.streamlit.app/",
+    },
   },
   {
     id: "ai-coding-mentor",

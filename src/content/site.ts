@@ -11,7 +11,7 @@ export const siteConfig: SiteConfig = {
     "Solving problems with code.",
   ],
   statusLine: "Open to Summer 2027 internships — Backend, Data & AI.",
-  bio: "I'm a second-year Computer Engineering student at PICT, Pune, focused on backend systems, data pipelines, and applied AI. I build end-to-end tools in Python, SQL, and TypeScript—from automated schema inference and semantic column mapping to structured LLM workflows—with an emphasis on reliability and clean engineering. Currently looking for Summer 2027 internships in Backend, Data Engineering, or Applied AI.",
+  bio: "I'm a second year Computer Engineering student at PICT, Pune. My focus is on backend systems, data pipelines and applied AI. I build end to end tools in Python, SQL and TypeScript (automated schema inference, semantic column mapping, structured LLM workflows etc) with a strong emphasis on reliability and clean engineering. Currently looking for Summer 2027 internships in Backend, Data Engineering or Applied AI.",
   email: "parthrshah202@gmail.com",
   socialLinks: {
     github: "https://github.com/parthrshah202-hash",
