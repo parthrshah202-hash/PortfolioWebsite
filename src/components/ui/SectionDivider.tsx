@@ -9,15 +9,17 @@ interface SectionDividerProps {
 
 /**
  * Full-width, zero-height "data pipeline" seam divider:
- * ────────○────────●────────○────────
+ * ────────○────────◎────────○────────
  * Placed directly between sections so the line straddles the exact background
  * transition seam edge-to-edge. Fixed-size inline SVG circles keep nodes
  * perfectly round with zero line bleed inside the hollow outer rings.
- * Defaults to fully visible (SSR / no-JS / reduced-motion safe).
+ * After the line draws outward, a single small terracotta dot travels once
+ * left-to-right (skipped for prefers-reduced-motion).
  */
 export default function SectionDivider({ className }: SectionDividerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<'visible' | 'armed'>('visible');
+  const [runPulse, setRunPulse] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -27,9 +29,17 @@ export default function SectionDivider({ className }: SectionDividerProps) {
     if (prefersReduced) return;
 
     const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight * 0.95) return;
-
     let rafId: number | null = null;
+
+    if (rect.top <= window.innerHeight * 0.95) {
+      rafId = requestAnimationFrame(() => {
+        setRunPulse(true);
+      });
+      return () => {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
+    }
+
     rafId = requestAnimationFrame(() => {
       setPhase('armed');
     });
@@ -38,6 +48,7 @@ export default function SectionDivider({ className }: SectionDividerProps) {
       (entries) => {
         if (entries[0]?.isIntersecting) {
           setPhase('visible');
+          setRunPulse(true);
           observer.disconnect();
         }
       },
@@ -60,7 +71,15 @@ export default function SectionDivider({ className }: SectionDividerProps) {
       aria-hidden="true"
       className={cn("relative z-10 h-0 w-full select-none pointer-events-none", className)}
     >
-      <div className="w-full -translate-y-1/2 flex items-center justify-center">
+      <div className="relative w-full -translate-y-1/2 flex items-center justify-center overflow-x-clip">
+        {/* Single traveling terracotta data dot (runs once, skipped for reduced motion) */}
+        {runPulse && (
+          <span
+            className="divider-pulse-run hidden motion-safe:block absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[7px] h-[7px] rounded-full bg-accent z-20"
+            style={{ opacity: 0 }}
+          />
+        )}
+
         {/* Outer left line — full-width to far left edge with gentle fade */}
         <span
           className={cn(
@@ -101,17 +120,27 @@ export default function SectionDivider({ className }: SectionDividerProps) {
           style={{ backgroundColor: lineTone }}
         />
 
-        {/* Center filled terracotta node (~11px diameter) */}
+        {/* Center filled terracotta node (larger) with soft terracotta halo ring */}
         <svg
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
           className={cn(
             "shrink-0 transition-[transform,opacity] duration-[280ms] ease-out motion-reduce:transition-none",
             isVisible ? "scale-100 opacity-100" : "scale-75 opacity-0"
           )}
         >
-          <circle cx="7" cy="7" r="5.5" fill="var(--color-accent)" />
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            fill="var(--color-accent)"
+            fillOpacity="0.14"
+            stroke="var(--color-accent)"
+            strokeOpacity="0.35"
+            strokeWidth="1.25"
+          />
+          <circle cx="12" cy="12" r="6" fill="var(--color-accent)" />
         </svg>
 
         {/* Inner right solid segment */}
