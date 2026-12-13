@@ -16,10 +16,12 @@ export interface SiteConfig {
 export interface Project {
   id: string;
   title: string;
-  timeframe: string;
   status: ProjectStatus;
-  stack: string[];
   description: string;
+  highlight?: string;
+  stack: string[];
+  thumbnail?: string;
+  videoUrl?: string;
   links: {
     repo?: string;
     demo?: string;
