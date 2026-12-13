@@ -42,18 +42,21 @@ export const achievements: AchievementItem[] = [
     title: "Agentic AI Certified Foundations Associate",
     issuer: "Oracle",
     category: "certification",
+    link: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=B6F465DE61DFA74F6891ADF32A7557922AB5DA09109DC493A0DB02DF57B86D3B",
   },
   {
     year: "2026",
     title: "GitHub Foundations (GH-900)",
     issuer: "GitHub",
     category: "certification",
+    link: "https://learn.microsoft.com/en-us/users/parthshah-8764/credentials/ac952d7612d0856a",
   },
   {
     year: "2025",
     title: "Forward Program",
     issuer: "McKinsey",
     category: "certification",
+    link: "https://www.credly.com/badges/84025915-e8db-465a-8519-94337363738c/linked_in_profile",
   },
   {
     year: "2026",
