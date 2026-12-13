@@ -59,7 +59,7 @@ export default function HeroPortrait() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{ perspective: "1000px" }}
-      className="relative w-[264px] h-[284px] sm:w-[320px] sm:h-[344px] lg:w-[376px] lg:h-[404px] xl:w-[408px] xl:h-[438px] max-w-full"
+      className="relative w-[264px] h-[284px] sm:w-[320px] sm:h-[344px] lg:w-[436px] lg:h-[468px] xl:w-[476px] xl:h-[512px] max-w-full"
     >
       <div
         className={`relative w-full h-full ${transitionClass}`}
@@ -88,7 +88,7 @@ export default function HeroPortrait() {
               backgroundSize: "16px 16px",
             }}
           />
-          <span className="absolute -top-3 right-0 sm:right-1 font-serif font-bold text-[5.25rem] sm:text-[6.5rem] lg:text-[7.5rem] leading-none tracking-tighter text-text-primary/[0.05] dark:text-text-primary/[0.06] select-none">
+          <span className="absolute -top-3 right-0 sm:right-1 font-serif font-bold text-[5.25rem] sm:text-[6.5rem] lg:text-[8.5rem] xl:text-[9.5rem] leading-none tracking-tighter text-text-primary/[0.05] dark:text-text-primary/[0.06] select-none">
             PS
           </span>
         </div>
@@ -129,7 +129,7 @@ export default function HeroPortrait() {
               alt="Parth Shah"
               fill
               priority
-              sizes="(max-width: 640px) 264px, (max-width: 1024px) 320px, (max-width: 1280px) 376px, 408px"
+              sizes="(max-width: 640px) 264px, (max-width: 1024px) 320px, (max-width: 1280px) 436px, 476px"
               onError={() => {
                 if (avatarSrc !== "/profile.png") {
                   setAvatarSrc("/profile.png");
