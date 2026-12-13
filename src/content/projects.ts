@@ -58,7 +58,7 @@ export const projects: Project[] = [
     title: "FinFlow",
     timeframe: "2026 – Present",
     status: "in-progress",
-    stack: ["Python", "Sentence Transformers", "PGvector", "FASTAPI", "Sematic Search", "Streamlit", "POSTGRESQL"],
+    stack: ["Python", "Sentence Transformers", "pgvector", "FastAPI", "Semantic Search", "Streamlit", "PostgreSQL"],
     description:
       "Aims to solve a real pain point for CA firms — financial exports from banks, UPI platforms, and brokers all use different schemas. FinFlow ingests PDFs, CSVs, and text exports, then uses sentence transformer embeddings to semantically map unknown column names to a canonical schema — targeting generalization to unseen bank formats without manual configuration. Built with pgvector for embedding storage, confidence scoring to flag uncertain mappings, and a Streamlit dashboard for review and CSV export.",
     links: {},
