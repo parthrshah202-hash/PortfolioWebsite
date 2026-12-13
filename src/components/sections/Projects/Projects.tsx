@@ -113,7 +113,7 @@ export default function Projects() {
       <FadeInSection>
         <section
           id="projects"
-          className="scroll-mt-20 py-12 md:py-16 bg-background"
+          className="scroll-mt-20 py-10 md:py-12 bg-background"
           onKeyDown={handleKeyDown}
         >
           <PageContainer className="flex flex-col gap-8">

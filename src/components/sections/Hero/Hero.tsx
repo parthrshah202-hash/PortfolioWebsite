@@ -32,7 +32,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="scroll-mt-20 relative w-full py-10 md:py-16 bg-background flex items-center min-h-[calc(100vh-4.5rem)] md:min-h-[calc(100vh-5rem)] overflow-x-clip"
+      className="scroll-mt-20 relative w-full py-10 md:py-14 bg-background flex items-center md:min-h-[min(82vh,740px)] overflow-x-clip"
     >
       <PageContainer className="relative z-10">
         <motion.div
@@ -105,7 +105,7 @@ export default function Hero() {
               onPointerMove={handlePointerMove}
               onPointerLeave={handlePointerLeave}
               style={{ perspective: "900px" }}
-              className="relative w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] lg:w-[360px] lg:h-[360px] max-w-full"
+              className="relative w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] lg:w-[380px] lg:h-[380px] xl:w-[420px] xl:h-[420px] max-w-full"
             >
               <div className="hero-avatar-float relative w-full h-full">
                 <div
@@ -121,7 +121,7 @@ export default function Hero() {
                     alt="Parth Shah"
                     fill
                     priority
-                    sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, 360px"
+                    sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, (max-width: 1280px) 380px, 420px"
                     onError={() => {
                       if (avatarSrc !== "/profile.png") {
                         setAvatarSrc("/profile.png");

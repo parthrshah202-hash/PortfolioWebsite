@@ -35,9 +35,16 @@
 }
 
 html {
+  font-size: 17px;
   scroll-behavior: smooth;
   overflow-x: clip;
   width: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

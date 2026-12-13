@@ -14,7 +14,7 @@ const SkillGlobe = dynamic(() => import('./SkillGlobe'), {
   loading: () => (
     <div
       aria-hidden="true"
-      className="w-full max-w-[360px] h-[280px] sm:h-[320px] lg:h-[360px] mx-auto rounded-full border border-border/60 bg-surface/25 flex items-center justify-center"
+      className="w-full max-w-[400px] h-[300px] sm:h-[340px] lg:h-[390px] mx-auto rounded-full border border-border/60 bg-surface/25 flex items-center justify-center"
     >
       <span className="font-mono text-meta text-text-secondary">Loading globe…</span>
     </div>
@@ -45,7 +45,7 @@ export default function Skills() {
 
   return (
     <FadeInSection>
-      <section id="skills" className="scroll-mt-20 py-12 md:py-16 bg-background">
+      <section id="skills" className="scroll-mt-20 py-10 md:py-12 bg-background">
         <PageContainer className="flex flex-col gap-8">
           <SectionHeading
             title="Skills"

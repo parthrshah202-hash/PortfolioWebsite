@@ -9,7 +9,7 @@ import PageContainer from '@/components/layout/PageContainer';
 export default function Contact() {
   return (
     <FadeInSection>
-      <section id="contact" className="scroll-mt-20 py-12 md:py-16 lg:py-28 bg-background border-t border-border/60">
+      <section id="contact" className="scroll-mt-20 py-12 md:py-14 bg-background border-t border-border/60">
         <PageContainer className="flex flex-col items-center text-center gap-10">
           {/* Section Heading */}
           <SectionHeading
@@ -25,7 +25,7 @@ export default function Contact() {
           </div>
 
           {/* 3-Column Networking Cards Gutter */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-4xl mx-auto mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-5xl mx-auto mt-2">
             
             {/* Direct Email Card */}
             <a

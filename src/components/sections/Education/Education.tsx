@@ -7,7 +7,7 @@ import PageContainer from '@/components/layout/PageContainer';
 export default function Education() {
   return (
     <FadeInSection>
-      <section aria-label="Education" className="py-8 md:py-12 bg-background">
+      <section aria-label="Education" className="py-8 md:py-10 bg-background">
         <PageContainer className="flex flex-col gap-6">
           <SectionHeading title="Education" />
           <div

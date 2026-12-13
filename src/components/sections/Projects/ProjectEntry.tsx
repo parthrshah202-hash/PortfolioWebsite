@@ -22,7 +22,7 @@ export default function ProjectEntry({ project, onOpenVideo }: ProjectEntryProps
       src={project.thumbnail}
       alt={`${project.title} preview`}
       fill
-      sizes="(max-width: 768px) 100vw, 480px"
+      sizes="(max-width: 768px) 100vw, 680px"
       className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]"
     />
   ) : (

@@ -50,7 +50,7 @@ export default function Experience() {
 
   return (
     <FadeInSection>
-      <section id="experience" className="scroll-mt-20 py-12 md:py-16 bg-background">
+      <section id="experience" className="scroll-mt-20 py-10 md:py-12 bg-background">
         <PageContainer className="flex flex-col gap-8">
           <SectionHeading title="Experience" />
 

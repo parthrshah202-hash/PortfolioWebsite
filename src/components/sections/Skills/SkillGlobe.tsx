@@ -230,7 +230,7 @@ export default function SkillGlobe({ items, activeCategoryId }: SkillGlobeProps)
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         className={cn(
-          "relative w-full max-w-[360px] h-[280px] sm:h-[320px] lg:h-[360px] select-none overflow-hidden rounded-full border border-border/60 bg-surface/25 touch-pan-y",
+          "relative w-full max-w-[400px] h-[300px] sm:h-[340px] lg:h-[390px] select-none overflow-hidden rounded-full border border-border/60 bg-surface/25 touch-pan-y",
           isDragging ? "cursor-grabbing" : "cursor-grab"
         )}
       >

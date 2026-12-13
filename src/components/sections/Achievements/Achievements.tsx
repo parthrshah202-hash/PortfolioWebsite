@@ -61,7 +61,7 @@ export default function Achievements() {
 
   return (
     <FadeInSection>
-      <section id="achievements" className="scroll-mt-20 py-12 md:py-16 bg-background">
+      <section id="achievements" className="scroll-mt-20 py-10 md:py-12 bg-background">
         <PageContainer className="flex flex-col gap-8">
           <SectionHeading title="Achievements & Certifications" />
 
