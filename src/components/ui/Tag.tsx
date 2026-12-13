@@ -1,5 +1,5 @@
 "use client";
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface TagProps {
@@ -15,10 +15,6 @@ const getIconSlug = (label: string): string | null => {
     'c++': 'cplusplus',
     'sql': 'sqlite',
     'git & github': 'github',
-    'vs code': 'visualstudiocode/007ACC',
-    'rag': 'openai/412991',
-    'llm applications': 'openai/412991',
-    'embeddings & vector databases': 'pinecone',
     'machine learning': 'scikitlearn/F7931E',
     'nlp': 'huggingface/FFD21E',
     'data analytics': 'pandas/150458',
@@ -67,7 +63,7 @@ const getIconSlug = (label: string): string | null => {
   return commonSlugs[clean] || null;
 };
 
-const DARK_INVERT_PREFIXES = ['github', 'pinecone', 'pandas', 'openai', 'flask', 'sqlite'];
+const DARK_INVERT_PREFIXES = ['github', 'pandas', 'flask', 'sqlite'];
 
 const shouldInvertInDark = (slug: string): boolean => {
   const base = slug.split('/')[0];
@@ -76,6 +72,15 @@ const shouldInvertInDark = (slug: string): boolean => {
 
 export default function Tag({ label, className }: TagProps) {
   const iconSlug = getIconSlug(label);
+  const [imgFailed, setImgFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      setImgFailed(true);
+    }
+  }, []);
 
   return (
     <span
@@ -84,12 +89,12 @@ export default function Tag({ label, className }: TagProps) {
         className
       )}
     >
-      {iconSlug && (
+      {iconSlug && !imgFailed && (
         <img
+          ref={imgRef}
           src={`https://cdn.simpleicons.org/${iconSlug}`}
           alt={`${label} icon`}
-          // added onerror to hide the image element gracefully if a 404 happens
-          onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
+          onError={() => setImgFailed(true)}
           className={cn(
             "w-4 h-4 object-contain shrink-0",
             shouldInvertInDark(iconSlug) && "dark:brightness-0 dark:invert"
