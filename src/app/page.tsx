@@ -1,5 +1,4 @@
 import Hero from "@/components/sections/Hero/Hero";
-import Workflow from "@/components/sections/Workflow/Workflow";
 import About from "@/components/sections/About/About";
 import Skills from "@/components/sections/Skills/Skills";
 import Projects from "@/components/sections/Projects/Projects";
@@ -11,7 +10,6 @@ export default function Home() {
   return (
     <div className="w-full">
       <Hero />
-      <Workflow />
       <About />
       <Skills />
       <Projects />
