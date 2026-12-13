@@ -12,12 +12,14 @@ export const achievements: AchievementItem[] = [
     title: "300+ LeetCode problems, peak rating 1600+",
     issuer: "LeetCode",
     category: "achievement",
+    link: "https://leetcode.com/u/parthrshah202-hash/",
   },
   {
     year: "2026",
     title: "Peak rating 1300+",
     issuer: "CodeChef",
     category: "achievement",
+    link: "https://www.codechef.com/users/parth_3799",
   },
   {
     year: "2026",
