@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { siteConfig } from '@/content/site';
 
 const SITE_URL = 'https://parthshahprofile.vercel.app';
-const SITE_HEADLINE = 'Computer Engineering Student | Backend, Data & AI Systems';
+const SITE_HEADLINE = siteConfig.role;
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),

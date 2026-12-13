@@ -1,63 +1,84 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
+import Image from "next/image";
 import { siteConfig } from "@/content/site";
 import { fadeInHero } from "@/lib/motion";
 import PageContainer from "@/components/layout/PageContainer";
 import LinkButton from "@/components/ui/LinkButton";
-import Image from "next/image";
 
 export default function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+  const [avatarSrc, setAvatarSrc] = useState("/avatar.webp");
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion || e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rotateX: -py * 8,
+      rotateY: px * 8,
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0 });
+  };
+
   return (
     <section
       id="hero"
-      className="scroll-mt-20 relative w-full py-8 md:py-12 bg-background flex items-center min-h-[calc(100vh-4.5rem)] md:min-h-[calc(100vh-5rem)] overflow-x-clip"
+      className="scroll-mt-20 relative w-full py-10 md:py-16 bg-background flex items-center min-h-[calc(100vh-4.5rem)] md:min-h-[calc(100vh-5rem)] overflow-x-clip"
     >
       <PageContainer className="relative z-10">
         <motion.div
-          initial="hidden"
+          initial={shouldReduceMotion ? false : "hidden"}
           animate="visible"
           variants={fadeInHero}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-y-12 items-center w-full"
+          className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-10 lg:gap-8 items-center w-full"
         >
-          {/* Left Text Block */}
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-2xl w-full">
-            {/* Status Line */}
-            <div className="inline-flex items-start gap-2 mb-4 text-left max-w-full">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400 motion-safe:animate-pulse mt-1 shrink-0" />
-              <span className="font-sans text-meta text-text-secondary">
+          {/* Left Content Block (~60%) */}
+          <div className="flex flex-col items-center lg:items-start text-center lg:text-left w-full">
+            {/* Availability Ribbon */}
+            <div className="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full border border-border bg-surface/60 max-w-full">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400 motion-safe:animate-pulse shrink-0"
+              />
+              <span className="font-sans text-meta text-text-secondary leading-snug">
                 {siteConfig.statusLine}
               </span>
             </div>
 
             {/* Name */}
-            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-semibold text-text-primary tracking-tighter leading-none mb-4">
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5rem] font-semibold text-text-primary tracking-tight leading-[1.05] mb-4">
               {siteConfig.name}
             </h1>
 
-            {/* Role */}
-            <p className="text-xl md:text-2xl font-medium text-text-primary mb-3">
+            {/* Headline */}
+            <p className="font-sans text-lg sm:text-xl font-medium text-text-primary leading-snug mb-3 max-w-xl">
               {siteConfig.role}
             </p>
 
-
-            {/* Typing Tagline - Fixed height container */}
-            <div className="font-sans text-lg md:text-xl text-text-secondary min-h-[85px] md:min-h-[95px] h-auto w-full mb-6 flex items-center overflow-visible py-2">
-              <Typewriter
-                words={[
-                  siteConfig.tagline,
-                  "From messy logs to meaningful intelligence — end to end.",
-                  "ML models, data systems, and the infra that makes them fly.",
-                ]}
-                loop={true}
-                cursor
-                cursorStyle="|"
-                typeSpeed={50}
-                deleteSpeed={30}
-                delaySpeed={2800}
-              />
+            {/* Typewriter Line */}
+            <div className="font-mono text-[0.9375rem] sm:text-base text-accent-text min-h-[2rem] mb-7 flex items-center justify-center lg:justify-start w-full">
+              {shouldReduceMotion ? (
+                <span>{siteConfig.typewriterLines[0]}</span>
+              ) : (
+                <Typewriter
+                  words={siteConfig.typewriterLines}
+                  loop={true}
+                  cursor
+                  cursorStyle="|"
+                  typeSpeed={48}
+                  deleteSpeed={28}
+                  delaySpeed={2200}
+                />
+              )}
             </div>
 
             {/* CTA Buttons */}
@@ -78,17 +99,38 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Profile Photo Wrapper */}
-          <div className="flex justify-center items-center w-full mt-6 lg:mt-0 max-w-full">
-            <div className="relative max-w-full">
-              <Image
-                src="/profile.png"
-                alt="Parth Shah"
-                width={280}
-                height={280}
-                className="relative z-10 w-48 h-48 min-[380px]:w-64 min-[380px]:h-64 sm:w-72 sm:h-72 rounded-3xl object-cover border-8 border-surface shadow-hover transition-transform duration-300 motion-safe:hover:scale-[1.02] max-w-full"
-                priority
-              />
+          {/* Right Avatar Block (~40%, frameless transparent portrait) */}
+          <div className="flex justify-center lg:justify-end items-center w-full">
+            <div
+              onPointerMove={handlePointerMove}
+              onPointerLeave={handlePointerLeave}
+              style={{ perspective: "900px" }}
+              className="relative w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] lg:w-[360px] lg:h-[360px] max-w-full"
+            >
+              <div className="hero-avatar-float relative w-full h-full">
+                <div
+                  className="relative w-full h-full transition-transform duration-200 ease-out"
+                  style={{
+                    transform: shouldReduceMotion
+                      ? undefined
+                      : `rotateX(${tilt.rotateX.toFixed(2)}deg) rotateY(${tilt.rotateY.toFixed(2)}deg)`,
+                  }}
+                >
+                  <Image
+                    src={avatarSrc}
+                    alt="Parth Shah"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, 360px"
+                    onError={() => {
+                      if (avatarSrc !== "/profile.png") {
+                        setAvatarSrc("/profile.png");
+                      }
+                    }}
+                    className="object-contain object-bottom select-none pointer-events-none"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>

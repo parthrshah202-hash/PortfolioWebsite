@@ -2,11 +2,16 @@ import { SiteConfig } from "@/types/content";
 
 export const siteConfig: SiteConfig = {
   name: "Parth Shah",
-  role: "AI Engineer & Data Systems Builder",
-  tagline:
-    "Architecting pipelines that turn raw data into real decisions.",
-  statusLine: "Open to AI & Data Engineering roles — let's build something meaningful.",
-  bio: "I'm a Computer Engineering student at PICT, Pune, building at the intersection of AI, Data Engineering, and backend systems. I don't just study these fields — I build with them. From designing data pipelines to deploying ML models, I focus on creating systems that solve real problems, not just pass assignments. My work spans end-to-end data workflows, intelligent backends, and algorithmic problem-solving — and I'm always pushing toward production-quality thinking, not just prototype-level code. Currently sharpening my edge in AI/Data Science and actively seeking opportunities where I can contribute meaningfully from day one.",
+  role: "Computer Engineering Student | Backend, Data & AI Systems",
+  tagline: "Computer Engineering Student | Backend, Data & AI Systems",
+  typewriterLines: [
+    "Building backend systems.",
+    "Working with data pipelines.",
+    "Exploring AI applications.",
+    "Solving problems with code.",
+  ],
+  statusLine: "Open to Summer 2027 internships — Backend, Data & AI.",
+  bio: "I'm a second-year Computer Engineering student at PICT, Pune, focused on backend systems, data pipelines, and applied AI. I build end-to-end tools in Python, SQL, and TypeScript—from automated schema inference and semantic column mapping to structured LLM workflows—with an emphasis on reliability and clean engineering. Currently looking for Summer 2027 internships in Backend, Data Engineering, or Applied AI.",
   email: "parthrshah202@gmail.com",
   socialLinks: {
     github: "https://github.com/parthrshah202-hash",
