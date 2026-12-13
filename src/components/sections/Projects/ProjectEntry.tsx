@@ -48,7 +48,7 @@ export default function ProjectEntry({ project, onOpenVideo }: ProjectEntryProps
   );
 
   return (
-    <article className="h-full rounded-md border border-border bg-surface/35 hover:bg-surface/70 hover:border-accent/60 hover:shadow-hover transition-all duration-200 flex flex-col overflow-hidden group">
+    <article className="h-full rounded-md border border-border bg-background/90 dark:bg-surface/80 hover:bg-background dark:hover:bg-surface hover:border-accent/60 hover:shadow-hover transition-all duration-200 flex flex-col overflow-hidden group">
       {/* Thumbnail Area (16:9) */}
       <div className="w-full aspect-video relative overflow-hidden bg-surface border-b border-border/70 shrink-0">
         {hasVideo ? (

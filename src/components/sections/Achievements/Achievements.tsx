@@ -4,6 +4,7 @@ import { achievements } from '@/content/achievements';
 import { AchievementItem } from '@/types/content';
 import FadeInSection from '@/components/motion/FadeInSection';
 import SectionHeading from '@/components/ui/SectionHeading';
+import SectionDivider from '@/components/ui/SectionDivider';
 import PageContainer from '@/components/layout/PageContainer';
 
 function CompactListColumn({
@@ -61,8 +62,9 @@ export default function Achievements() {
 
   return (
     <FadeInSection>
-      <section id="achievements" className="scroll-mt-20 py-10 md:py-12 bg-background">
+      <section id="achievements" className="scroll-mt-20 py-12 md:py-16 bg-background">
         <PageContainer className="flex flex-col gap-8">
+          <SectionDivider />
           <SectionHeading title="Achievements & Certifications" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">

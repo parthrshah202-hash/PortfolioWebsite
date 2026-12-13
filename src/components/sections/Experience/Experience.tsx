@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { experience } from '@/content/experience';
 import FadeInSection from '@/components/motion/FadeInSection';
 import SectionHeading from '@/components/ui/SectionHeading';
+import SectionDivider from '@/components/ui/SectionDivider';
 import PageContainer from '@/components/layout/PageContainer';
 import { cn } from '@/lib/utils';
 
@@ -50,8 +51,9 @@ export default function Experience() {
 
   return (
     <FadeInSection>
-      <section id="experience" className="scroll-mt-20 py-10 md:py-12 bg-background">
+      <section id="experience" className="scroll-mt-20 py-12 md:py-16 bg-background">
         <PageContainer className="flex flex-col gap-8">
+          <SectionDivider />
           <SectionHeading title="Experience" />
 
           {/* Horizontal clickable timeline (horizontally scrollable on mobile) */}

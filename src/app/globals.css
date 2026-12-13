@@ -4,8 +4,10 @@
 
 :root {
   --color-background: #F5F1E9;
-  --color-surface: #ECE6DA;
-  --color-border: #DDD5C7;
+  --color-sand: #EDE6DA;
+  --bg-sand: var(--color-sand);
+  --color-surface: #E7DFD1;
+  --color-border: #D9D0C0;
   --color-text-primary: #28231F;
   --color-text-secondary: #716B62;
   --color-accent: #B76543;
@@ -22,8 +24,10 @@
 
 .dark-mode {
   --color-background: #1C1917;
-  --color-surface: #26221F;
-  --color-border: #3B3530;
+  --color-sand: #231F1C;
+  --bg-sand: var(--color-sand);
+  --color-surface: #2B2622;
+  --color-border: #3E3732;
   --color-text-primary: #F5F1E9;
   --color-text-secondary: #B5ADA3;
   --color-accent: #D18461;

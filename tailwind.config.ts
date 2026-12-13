@@ -10,6 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         background: "var(--color-background)",
+        sand: "var(--color-sand)",
         surface: "var(--color-surface)",
         border: "var(--color-border)",
         "text-primary": "var(--color-text-primary)",

@@ -4,13 +4,15 @@ import React from 'react';
 import { siteConfig } from '@/content/site';
 import FadeInSection from '@/components/motion/FadeInSection';
 import SectionHeading from '@/components/ui/SectionHeading';
+import SectionDivider from '@/components/ui/SectionDivider';
 import PageContainer from '@/components/layout/PageContainer';
 
 export default function Contact() {
   return (
     <FadeInSection>
-      <section id="contact" className="scroll-mt-20 py-12 md:py-14 bg-background border-t border-border/60">
-        <PageContainer className="flex flex-col items-center text-center gap-10">
+      <section id="contact" className="scroll-mt-20 py-12 md:py-16 bg-sand">
+        <PageContainer className="flex flex-col items-center text-center gap-8">
+          <SectionDivider />
           {/* Section Heading */}
           <SectionHeading
             title="Contact"
@@ -30,7 +32,7 @@ export default function Contact() {
             {/* Direct Email Card */}
             <a
               href={`mailto:${siteConfig.email}`}
-              className="flex flex-col items-center text-center p-6 rounded-2xl bg-surface/50 border border-border hover:border-accent hover:bg-surface hover:shadow-hover hover:-translate-y-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-background group w-full"
+              className="flex flex-col items-center text-center p-6 rounded-2xl bg-background/90 dark:bg-surface/80 border border-border hover:border-accent hover:bg-background dark:hover:bg-surface hover:shadow-hover hover:-translate-y-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-sand group w-full"
             >
               <div className="w-12 h-12 rounded-xl bg-accent-tint text-accent-text flex items-center justify-center shrink-0 mb-4 transition-transform duration-200 group-hover:scale-105">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
@@ -51,7 +53,7 @@ export default function Contact() {
               href={siteConfig.socialLinks.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-center text-center p-6 rounded-2xl bg-surface/50 border border-border hover:border-accent hover:bg-surface hover:shadow-hover hover:-translate-y-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-background group w-full"
+              className="flex flex-col items-center text-center p-6 rounded-2xl bg-background/90 dark:bg-surface/80 border border-border hover:border-accent hover:bg-background dark:hover:bg-surface hover:shadow-hover hover:-translate-y-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-sand group w-full"
             >
               <div className="w-12 h-12 rounded-xl bg-accent-tint text-text-primary flex items-center justify-center shrink-0 mb-4 transition-transform duration-200 group-hover:scale-105">
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -71,7 +73,7 @@ export default function Contact() {
               href={siteConfig.socialLinks.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-center text-center p-6 rounded-2xl bg-surface/50 border border-border hover:border-accent hover:bg-surface hover:shadow-hover hover:-translate-y-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-background group w-full"
+              className="flex flex-col items-center text-center p-6 rounded-2xl bg-background/90 dark:bg-surface/80 border border-border hover:border-accent hover:bg-background dark:hover:bg-surface hover:shadow-hover hover:-translate-y-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-sand group w-full"
             >
               <div className="w-12 h-12 rounded-xl bg-accent-tint text-accent-text flex items-center justify-center shrink-0 mb-4 transition-transform duration-200 group-hover:scale-105">
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
