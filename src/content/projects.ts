@@ -19,7 +19,12 @@ export const projects: Project[] = [
       "DSA learning platform for PICT ACM, co-developed in a team of 7, with roster-gated login and admin roles.",
     highlight: "150+ students, 12,000+ MCQ responses, 3,500+ task completions",
     stack: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Firebase"],
-    links: {},
+    thumbnail: "/images/projects/pascquest-dashboard.png",
+    videoUrl: "/videos/pascquest.mp4",
+    links: {
+      repo: "https://github.com/parthrshah202-hash/PASC-Bonus-Parth",
+      demo: "https://pascquest.vercel.app/",
+    },
   },
   {
     id: "synapsesync",
@@ -60,6 +65,7 @@ export const projects: Project[] = [
     highlight: "Layered hints that never give the answer away",
     stack: ["Python", "Streamlit", "Gemini API"],
     thumbnail: "/images/projects/coding-mentor-dashboard.png",
+    videoUrl: "/videos/ai-coding-mentor.mp4",
     links: {
       repo: "https://github.com/parthrshah202-hash/DSA_MENTOR",
       demo: "https://dsamentor.streamlit.app/",
@@ -74,6 +80,7 @@ export const projects: Project[] = [
     highlight: "Four-stage pipeline feeding a nine-chart dashboard",
     stack: ["Python", "Streamlit"],
     thumbnail: "/images/projects/logdata-dashboard.png",
+    videoUrl: "/videos/log-data-pipeline.mp4",
     links: {
       repo: "https://github.com/parthrshah202-hash/log-data-pipeline",
       demo: "https://log-data-pipeline-3aicicf8mzcz2k2e2k4uch.streamlit.app/",
